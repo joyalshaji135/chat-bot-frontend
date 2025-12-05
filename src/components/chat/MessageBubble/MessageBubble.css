@@ -1,0 +1,239 @@
+.message-wrapper {
+  display: flex;
+  max-width: 85%;
+  animation: fadeIn var(--transition-fast) ease-out;
+}
+
+.message-wrapper.user {
+  align-self: flex-end;
+}
+
+.message-wrapper.bot {
+  align-self: flex-start;
+}
+
+.message-bubble {
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-lg);
+  position: relative;
+  transition: transform var(--transition-fast);
+}
+
+.message-bubble:hover {
+  transform: translateY(-2px);
+}
+
+.user-message {
+  background-color: var(--user-message-bg);
+  color: var(--user-message-text);
+  border-bottom-right-radius: var(--border-radius-sm);
+}
+
+.bot-message {
+  background-color: var(--bot-message-bg);
+  color: var(--bot-message-text);
+  border-bottom-left-radius: var(--border-radius-sm);
+}
+
+.system-message {
+  background-color: var(--system-message-bg);
+  color: var(--system-message-text);
+  border: 1px solid #ffeaa7;
+}
+
+/* Message Header */
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-sm);
+}
+
+.message-sender {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.sender-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-icon {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.bot-icon {
+  background-color: rgba(67, 97, 238, 0.1);
+  color: var(--primary-color);
+}
+
+.sender-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sender-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.confidence-indicator {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.confidence-bar {
+  height: 4px;
+  border-radius: 2px;
+  min-width: 30px;
+  transition: width var(--transition-normal);
+}
+
+.confidence-text {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Message Actions */
+.message-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.message-action-btn {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: var(--spacing-xs);
+  border-radius: var(--border-radius-sm);
+  opacity: 0.6;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.message-action-btn:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.copy-btn {
+  font-size: 0.9rem;
+}
+
+.feedback-btn {
+  font-size: 0.85rem;
+}
+
+.message-time {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  margin-left: var(--spacing-xs);
+  white-space: nowrap;
+}
+
+/* Message Content */
+.message-content {
+  line-height: 1.6;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.user-message .message-content {
+  color: var(--user-message-text);
+}
+
+.bot-message .message-content {
+  color: var(--bot-message-text);
+}
+
+/* Message Metadata */
+.message-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-sm);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.user-message .message-metadata {
+  border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+.metadata-tag {
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: var(--border-radius-sm);
+  font-weight: 500;
+}
+
+.intent-tag {
+  background-color: rgba(67, 97, 238, 0.1);
+  color: var(--primary-color);
+}
+
+.source-tag {
+  background-color: rgba(76, 201, 240, 0.1);
+  color: var(--success-color);
+}
+
+.category-tag {
+  background-color: rgba(248, 113, 113, 0.1);
+  color: var(--danger-color);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .message-wrapper {
+    max-width: 95%;
+  }
+  
+  .message-header {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+  
+  .message-actions {
+    align-self: flex-end;
+  }
+  
+  .feedback-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .message-bubble {
+    padding: var(--spacing-sm);
+  }
+  
+  .sender-icon {
+    width: 24px;
+    height: 24px;
+    font-size: 0.8rem;
+  }
+  
+  .sender-name {
+    font-size: 0.8rem;
+  }
+  
+  .message-content {
+    font-size: 0.9rem;
+  }
+}
